@@ -1,0 +1,293 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net (Default Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Core Primitives
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isEmailVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isBootstrappedAdmin() {
+      return isEmailVerified() && request.auth.token.email == 'flourishing0104@gmail.com';
+    }
+
+    function isAdmin() {
+      return isBootstrappedAdmin() || (
+        isEmailVerified() &&
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidUtrString(val) {
+      return val is string
+        && val.size() >= 6
+        && val.size() <= 64
+        && val.matches('^([1-9][0-9]{11}|pay_[A-Za-z0-9]+)$');
+    }
+
+    // Validation Blueprints
+    function isValidDeliveryTier(tier) {
+      return tier is map
+        && tier.keys().hasAll(['id', 'label', 'maxKm', 'fee'])
+        && tier.keys().hasOnly(['id', 'label', 'maxKm', 'fee'])
+        && isValidId(tier.id)
+        && tier.label is string && tier.label.size() >= 1 && tier.label.size() <= 60
+        && tier.maxKm is number && tier.maxKm > 0 && tier.maxKm <= 100
+        && tier.fee is number && tier.fee >= 0 && tier.fee <= 500;
+    }
+
+    function isValidKitchenConfig(data) {
+      return data.keys().hasAll(['kitchenStatus', 'updatedAt'])
+        && data.keys().hasOnly(['kitchenStatus', 'deliveryFee', 'deliveryTiers', 'updatedAt'])
+        && data.kitchenStatus in ['Open Now', 'Taking Pre-orders']
+        && (!data.keys().hasAny(['deliveryFee']) || (data.deliveryFee is number && data.deliveryFee >= 0 && data.deliveryFee <= 500))
+        && (!data.keys().hasAny(['deliveryTiers']) || (
+          data.deliveryTiers is list
+          && data.deliveryTiers.size() <= 10
+          && (data.deliveryTiers.size() == 0 || isValidDeliveryTier(data.deliveryTiers[0]))
+        ))
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidDish(data) {
+      return data.keys().hasAll([
+          'id', 'meal', 'name', 'basePrice', 'price', 'desc',
+          'image', 'customizable', 'isFlourPriced', 'available', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'meal', 'name', 'basePrice', 'price', 'desc',
+          'image', 'customizable', 'isFlourPriced', 'available', 'updatedAt'
+        ])
+        && isValidId(data.id)
+        && data.meal in ['breakfast', 'lunch', 'dinner', 'extras']
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 120
+        && data.basePrice is int && data.basePrice >= 0 && data.basePrice <= 100000
+        && data.price is int && data.price > 0 && data.price <= 100000
+        && data.desc is string && data.desc.size() <= 400
+        && data.image is string && data.image.size() <= 300
+        && data.customizable is bool
+        && data.isFlourPriced is bool
+        && data.available is bool
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidOrderItemMap(item) {
+      return item is map
+        && item.keys().hasAll(['id', 'name', 'qty', 'unitPrice', 'lineTotal', 'customizable', 'flourName'])
+        && item.keys().hasOnly(['id', 'name', 'qty', 'unitPrice', 'lineTotal', 'customizable', 'flourName'])
+        && isValidId(item.id)
+        && item.name is string && item.name.size() >= 1 && item.name.size() <= 120
+        && item.qty is int && item.qty >= 1 && item.qty <= 100
+        && item.unitPrice is number && item.unitPrice >= 0 && item.unitPrice <= 100000
+        && item.lineTotal is number && item.lineTotal >= 0 && item.lineTotal <= 1000000
+        && item.customizable is bool
+        && item.flourName is string && item.flourName.size() >= 1 && item.flourName.size() <= 50;
+    }
+
+    function isValidSmsInfo(sms) {
+      return sms is map
+        && sms.keys().hasAll(['status'])
+        && sms.keys().hasOnly(['status', 'provider', 'to', 'message', 'sentAt', 'error'])
+        && sms.status in ['sent', 'failed', 'unconfigured']
+        && (!sms.keys().hasAny(['provider']) || sms.provider in ['twilio', 'fast2sms'])
+        && (!sms.keys().hasAny(['to']) || (sms.to is string && sms.to.size() <= 32))
+        && (!sms.keys().hasAny(['message']) || (sms.message is string && sms.message.size() <= 400))
+        && (!sms.keys().hasAny(['sentAt']) || (sms.sentAt is string && sms.sentAt.size() <= 64))
+        && (!sms.keys().hasAny(['error']) || (sms.error is string && sms.error.size() <= 200));
+    }
+
+    function isValidOrder(data) {
+      return data.keys().hasAll([
+          'id', 'customerUid', 'customerName', 'phone', 'orderType', 'address',
+          'notes', 'utr', 'paymentStatus', 'flourName', 'mealSlot', 'items',
+          'subtotal', 'deliveryFee', 'total', 'status', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'customerUid', 'customerName', 'customerEmail', 'phone', 'orderType', 'address',
+          'notes', 'utr', 'paymentStatus', 'flourName', 'mealSlot', 'items',
+          'subtotal', 'deliveryFee', 'deliveryTierLabel', 'total', 'status', 'smsNotification', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.id)
+        && isValidId(data.customerUid)
+        && data.customerName is string && data.customerName.size() >= 1 && data.customerName.size() <= 100
+        && (!data.keys().hasAny(['customerEmail']) || (data.customerEmail is string && data.customerEmail.size() <= 160 && data.customerEmail.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$')))
+        && data.phone is string && data.phone.size() >= 10 && data.phone.size() <= 20
+        && data.phone.matches('^[0-9+\\-\\s]{10,20}$')
+        && data.orderType in ['dine_in', 'delivery', 'self_pickup']
+        && data.address is string && data.address.size() >= 1 && data.address.size() <= 300
+        && data.notes is string && data.notes.size() <= 300
+        && isValidUtrString(data.utr)
+        && data.paymentStatus == 'received'
+        && data.flourName is string && data.flourName.size() >= 1 && data.flourName.size() <= 50
+        && data.mealSlot in ['breakfast', 'lunch', 'dinner', 'extras']
+        && data.items is list
+        && data.items.size() >= 1
+        && data.items.size() <= 25
+        && isValidOrderItemMap(data.items[0])
+        && data.subtotal is number && data.subtotal > 0 && data.subtotal <= 1000000
+        && data.deliveryFee is number && data.deliveryFee >= 0 && data.deliveryFee <= 500
+        && (!data.keys().hasAny(['deliveryTierLabel']) || (data.deliveryTierLabel is string && data.deliveryTierLabel.size() <= 60))
+        && data.total is number && data.total > 0 && data.total == data.subtotal + data.deliveryFee
+        && data.status in ['queued', 'preparing', 'ready']
+        && (!data.keys().hasAny(['smsNotification']) || isValidSmsInfo(data.smsNotification))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidUsedUtr(data) {
+      return data.keys().hasAll(['utr', 'orderId', 'claimedBy', 'createdAt'])
+        && data.keys().hasOnly(['utr', 'orderId', 'claimedBy', 'createdAt'])
+        && isValidUtrString(data.utr)
+        && isValidId(data.orderId)
+        && isValidId(data.claimedBy)
+        && data.createdAt is timestamp;
+    }
+
+    function isValidAdminRecord(data) {
+      return data.keys().hasAll(['uid', 'role', 'createdAt'])
+        && data.keys().hasOnly(['uid', 'role', 'createdAt'])
+        && isValidId(data.uid)
+        && data.role in ['owner', 'manager', 'kitchen']
+        && data.createdAt is timestamp;
+    }
+
+    // Connectivity probe used on app startup
+    match /test/connection {
+      allow get: if true;
+      allow list, write: if false;
+    }
+
+    // Global kitchen status (publicly readable without PII, admin-only write)
+    match /kitchen/{docId} {
+      allow get: if docId == 'config';
+      allow list: if false;
+      allow create: if docId == 'config'
+        && isAdmin()
+        && isValidKitchenConfig(incoming())
+        && incoming().updatedAt == request.time;
+      allow update: if docId == 'config'
+        && isAdmin()
+        && isValidKitchenConfig(incoming())
+        && incoming().diff(existing()).affectedKeys().hasOnly(['kitchenStatus', 'deliveryFee', 'deliveryTiers', 'updatedAt'])
+        && incoming().updatedAt == request.time;
+      allow delete: if false;
+    }
+
+    // Live menu dishes (publicly readable without PII, admin-only write)
+    match /dishes/{dishId} {
+      allow get: if isValidId(dishId);
+      allow list: if true;
+      allow create: if isAdmin()
+        && isValidId(dishId)
+        && isValidDish(incoming())
+        && incoming().id == dishId
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin()
+        && isValidId(dishId)
+        && isValidDish(incoming())
+        && incoming().id == existing().id
+        && incoming().meal == existing().meal
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'name', 'basePrice', 'price', 'desc', 'available', 'customizable', 'updatedAt'
+        ])
+        && incoming().updatedAt == request.time;
+      allow delete: if isAdmin() && isValidId(dishId);
+    }
+
+    // Orders (strictly isolated PII: readable only by owning customer or verified admin/staff)
+    match /orders/{orderId} {
+      allow get: if isValidId(orderId) && isSignedIn() && (
+        existing().customerUid == request.auth.uid || isAdmin()
+      );
+      allow list: if isSignedIn() && (
+        existing().customerUid == request.auth.uid || isAdmin()
+      );
+      allow create: if isEmailVerified()
+        && isValidId(orderId)
+        && isValidOrder(incoming())
+        && incoming().id == orderId
+        && incoming().customerUid == request.auth.uid
+        && incoming().status in ['queued', 'preparing']
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && existsAfter(/databases/$(database)/documents/usedUtrs/$(incoming().utr));
+      allow update: if isAdmin()
+        && isValidId(orderId)
+        && isValidOrder(incoming())
+        && incoming().id == existing().id
+        && incoming().customerUid == existing().customerUid
+        && incoming().utr == existing().utr
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          // Action: Move queued order into preparing when kitchen opens (with optional notification audit)
+          (existing().status == 'queued' && incoming().status == 'preparing'
+            && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'smsNotification', 'updatedAt'])) ||
+          // Action: Update notification audit on preparing order
+          (existing().status == 'preparing' && incoming().status == 'preparing'
+            && incoming().diff(existing()).affectedKeys().hasOnly(['smsNotification', 'updatedAt'])) ||
+          // Action: Mark order ready (or update notification audit on ready order)
+          (existing().status in ['queued', 'preparing'] && incoming().status == 'ready'
+            && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'smsNotification', 'updatedAt'])) ||
+          (existing().status == 'ready' && incoming().status == 'ready'
+            && incoming().diff(existing()).affectedKeys().hasOnly(['smsNotification', 'updatedAt']))
+        );
+      allow delete: if false;
+    }
+
+    // Atomic UTR uniqueness lock (prevents reusing any UTR/payment ID across orders)
+    match /usedUtrs/{utrId} {
+      allow get: if isValidId(utrId) && isSignedIn();
+      allow list: if false;
+      allow create: if isEmailVerified()
+        && isValidId(utrId)
+        && isValidUsedUtr(incoming())
+        && incoming().utr == utrId
+        && incoming().claimedBy == request.auth.uid
+        && incoming().createdAt == request.time
+        && existsAfter(/databases/$(database)/documents/orders/$(incoming().orderId));
+      allow update, delete: if false;
+    }
+
+    // Authorized kitchen/manager/owner staff accounts
+    match /admins/{adminId} {
+      allow get: if isValidId(adminId) && isSignedIn() && (
+        request.auth.uid == adminId || isAdmin()
+      );
+      allow list: if isAdmin();
+      allow create: if isBootstrappedAdmin()
+        && isValidId(adminId)
+        && isValidAdminRecord(incoming())
+        && incoming().uid == adminId
+        && incoming().createdAt == request.time;
+      allow update: if isBootstrappedAdmin()
+        && isValidId(adminId)
+        && isValidAdminRecord(incoming())
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().diff(existing()).affectedKeys().hasOnly(['role']);
+      allow delete: if isBootstrappedAdmin() && isValidId(adminId);
+    }
+  }
+}

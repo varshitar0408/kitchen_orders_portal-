@@ -1,0 +1,542 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flourish Kitchen by Chef Sonam — Menu &amp; Ordering</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="6839f9d617609008===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'forest-green': '#2E5E2E',
+        'warm-gold': '#C49A45',
+        'soft-cream': '#FAF8F2',
+        'primary': '#2E5E2E',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#ECF3E6',
+        'on-primary-container': '#05390D',
+        'secondary': '#C49A45',
+        'on-secondary': '#261900',
+        'secondary-container': '#FFEFD6',
+        'on-secondary-container': '#412D00',
+        'surface': '#FAF8F2',
+        'on-surface': '#1B1C19',
+        'on-surface-variant': '#474743',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F2F1EB',
+        'surface-container': '#E4E2DD',
+        'outline': '#777772',
+        'outline-variant': '#C8C6C1',
+        'success': '#215022',
+        'on-success': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '28px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Playfair"', 'sans-serif'],
+        'headline': ['"Instrument Sans"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-screen max-w-md mx-auto bg-surface flex flex-col pb-28 relative">
+
+    <!-- Header -->
+    <header class="bg-surface-container-lowest border-b border-outline-variant px-page-margin pt-gutter-lg pb-gutter-md flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-md">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCV5pmrCYye9THGyLubLYBC0KnlZJcv_s6QHJtkDcvqLjf4JkJvsTGECdqDWyafEOv9E3gaO2ce6sZYkAtOmOy9ubgBSixUndXZH2B_fTORf_MqQs6mgeNXMdCh2WEaMq-UrQ8jA4J5OGI3I63jZ2F5znWsfGvtrGekGGShP3Pyz_JgEEqE8Wq7iV7hzniDy580mFmmPX60Rv_qa4iBIIPnw7j07krP_lIQF6nBXw1fH7y1CyJpc8KO" alt="Flourish Kitchen logo" class="w-12 h-12 rounded-full object-cover border border-outline-variant shrink-0" data-stitch-original-src="c167f4c6853ce126===../../images/flourish_logo.jpg">
+          <div class="flex flex-col">
+            <h1 class="font-display text-headline-lg text-on-surface leading-tight text-balance" data-design-text-token="headline-lg">Flourish Kitchen</h1>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">by Chef Sonam • Homemade Cloud Kitchen</p>
+          </div>
+        </div>
+
+        <a href="../admin-menu-editor/AdminMenuEditor.html" aria-label="Open Daily Menu Editor" title="Daily Menu Editor" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-low text-on-surface hover:bg-primary-container hover:text-on-primary-container transition-colors duration-state-change shrink-0">
+          <span class="material-symbols-outlined text-title-md">tune</span>
+        </a>
+      </div>
+
+      <!-- Tagline & Status Pill -->
+      <div class="bg-primary-container rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-sm flex-wrap">
+          <span class="font-headline text-label-lg text-on-primary-container" data-design-text-token="label-lg">Kitchen of Only Good Things</span>
+          <button id="status-pill" type="button" onclick="toggleKitchenStatus()" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-sm transition-colors duration-state-change">
+            <span class="w-2 h-2 rounded-full bg-secondary"></span>
+            <span id="status-text" data-design-text-token="label-sm">Open Now</span>
+          </button>
+        </div>
+        <p class="font-body text-body-sm text-on-primary-container text-pretty" data-design-text-token="body-sm">
+          We grind fresh atta every morning. No maida. No old atta.
+        </p>
+      </div>
+
+      <!-- Trust Badges -->
+      <div class="flex flex-wrap items-center gap-gutter-sm">
+        <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-surface-container-low text-on-surface font-label text-label-sm">
+          <span class="w-3 h-3 border border-success rounded-sm inline-flex items-center justify-center shrink-0">
+            <span class="w-1.5 h-1.5 rounded-full bg-success"></span>
+          </span>
+          <span data-design-text-token="label-sm">100% Pure Veg</span>
+        </span>
+        <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">verified</span>
+          <span data-design-text-token="label-sm">No Preservatives</span>
+        </span>
+        <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">eco</span>
+          <span data-design-text-token="label-sm">Fresh Daily</span>
+        </span>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex flex-col gap-gutter-lg px-page-margin pt-gutter-lg">
+
+      <!-- Meal-Time Tabs -->
+      <section aria-label="Meal times">
+        <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="w-full">
+          <div role="tablist" aria-label="Meal times" class="grid grid-cols-3 gap-gutter-sm bg-surface-container-low p-gutter-xs rounded-lg">
+            <button role="tab" id="tab-breakfast" aria-selected="false" aria-controls="panel-menu" tabindex="-1" onclick="selectMeal(&#39;breakfast&#39;)" class="meal-tab flex flex-col items-center justify-center py-gutter-sm px-gutter-xs rounded-md text-on-surface-variant hover:bg-surface-container-lowest transition-colors duration-state-change">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Breakfast</span>
+              <span class="font-body text-body-sm" data-design-text-token="body-sm">9:00–11:00 AM</span>
+            </button>
+            <button role="tab" id="tab-lunch" aria-selected="true" aria-controls="panel-menu" tabindex="0" onclick="selectMeal(&#39;lunch&#39;)" class="meal-tab flex flex-col items-center justify-center py-gutter-sm px-gutter-xs rounded-md bg-primary text-on-primary transition-colors duration-state-change">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Lunch</span>
+              <span class="font-body text-body-sm opacity-90" data-design-text-token="body-sm">12:00–3:00 PM</span>
+            </button>
+            <button role="tab" id="tab-dinner" aria-selected="false" aria-controls="panel-menu" tabindex="-1" onclick="selectMeal(&#39;dinner&#39;)" class="meal-tab flex flex-col items-center justify-center py-gutter-sm px-gutter-xs rounded-md text-on-surface-variant hover:bg-surface-container-lowest transition-colors duration-state-change">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Dinner</span>
+              <span class="font-body text-body-sm" data-design-text-token="body-sm">7:00–9:30 PM</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Flour Selector Bar -->
+      <section aria-label="Choose Your Flour" class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Choose Your Flour</h2>
+          <span id="selected-flour-badge" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container" data-design-text-token="label-sm">
+            Khapli Selected
+          </span>
+        </div>
+        <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+          Applied to all fresh rotis, phulkas &amp; parathas in your order.
+        </p>
+
+        <div id="flour-bar" class="flex items-stretch gap-gutter-sm overflow-x-auto no-scrollbar pb-gutter-xs">
+          <!-- Flour chips rendered by JS -->
+        </div>
+      </section>
+
+      <!-- Menu Cards List -->
+      <section id="panel-menu" role="tabpanel" aria-labelledby="tab-lunch" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 id="menu-section-title" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Lunch Menu</h2>
+          <span id="menu-count" class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">3 fresh dishes</span>
+        </div>
+
+        <div id="menu-list" class="flex flex-col gap-gutter-md">
+          <!-- Dish cards rendered by JS -->
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Sticky Bottom Cart Bar -->
+    <div id="cart-bar-wrapper" class="fixed bottom-0 left-0 right-0 z-30 px-page-margin pb-gutter-lg pt-gutter-sm pointer-events-none">
+      <div class="max-w-md mx-auto pointer-events-auto">
+        <div id="cart-bar" class="bg-primary text-on-primary rounded-lg px-gutter-lg py-gutter-md shadow-lg flex items-center justify-between gap-gutter-md">
+          <div class="flex flex-col">
+            <span id="cart-summary-count" class="font-label text-label-sm opacity-90 tabular-nums" data-design-text-token="label-sm">2 items</span>
+            <span id="cart-summary-total" class="font-mono text-title-md tabular-nums" data-design-text-token="title-md">₹360</span>
+          </div>
+          <a href="../checkout-upi/CheckoutUPI.html" onclick="saveCartToStorage()" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-sm bg-secondary text-on-secondary px-gutter-lg py-gutter-sm rounded-full font-label text-label-lg transition-colors duration-state-change hover:opacity-95 active:scale-95">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_bag</span>
+            <span data-design-text-token="label-lg">View Cart</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script data-stitch-original-script="33570c1103553ed7===../../images/dish_methi_thepla.jpg|||33570c1103553ed7===../../images/dish_methi_thepla.jpg|||2b6abd751ed38a0f===../../images/dish_poha_cutlet.jpg|||33570c1103553ed7===../../images/dish_methi_thepla.jpg|||7e74fb6828af48f9===../../images/dish_dal_tadka_thali.jpg|||b1b8d78b25bb2de3===../../images/dish_paneer_bhurji.jpg|||33570c1103553ed7===../../images/dish_methi_thepla.jpg|||ad15a6d2127be64d===../../images/dish_palak_khichdi.jpg|||b1b8d78b25bb2de3===../../images/dish_paneer_bhurji.jpg">
+    const FLOURS = [
+      { id: 'khapli', name: 'Khapli', price: 15 },
+      { id: 'sharbati', name: 'Sharbati', price: 20 },
+      { id: 'beetroot', name: 'Beetroot', price: 20 },
+      { id: 'palak', name: 'Palak', price: 20 },
+      { id: 'moringa', name: 'Moringa', price: 20 },
+      { id: 'amaranth', name: 'Amaranth', price: 20 },
+      { id: 'khapli-multigrain', name: 'Khapli Multigrain', price: 30 },
+      { id: 'sharbati-multigrain', name: 'Sharbati Multigrain', price: 25 }
+    ];
+
+    const MENU_ITEMS = {
+      breakfast: [
+        {
+          id: 'fresh-roti-bf',
+          name: 'Fresh Hand-Rolled Roti / Paratha',
+          basePrice: 0,
+          price: 15,
+          desc: 'Stone-ground every morning. Zero maida. Price updates with your chosen flour.',
+          image: 'https://lh3.googleusercontent.com/aida/ALJJyrD-F1dUEofqNU_Aydj2_GpDSt3qKYb4w-wNW0P0BsGnlDtMTeCOZ6nrt9SfD4n143kPiCIrLBBsy5kLEQ3JuD-sNmQXpLitWdwPEYco7NtLC1pkF4acPDaPLaSXhN6o88xUtnIW6JQMzWAj1QGjXK1VHZY4459f7u3NlNdqXauXXMDAMLT63ywwjBK9mlg8RotrDROwwTiV1m4SgUv0b341UQ9eJLBWXlVFMc2IQON5X_L0NDt35cZtiLGOeA',
+          customizable: true,
+          isFlourPriced: true
+        },
+        {
+          id: 'methi-thepla',
+          name: 'Fresh Methi Thepla (3 pcs)',
+          basePrice: 125,
+          price: 140,
+          desc: 'Hand-rolled fenugreek flatbreads served with homemade white butter & green chutney.',
+          image: 'https://lh3.googleusercontent.com/aida/ALJJyrD-F1dUEofqNU_Aydj2_GpDSt3qKYb4w-wNW0P0BsGnlDtMTeCOZ6nrt9SfD4n143kPiCIrLBBsy5kLEQ3JuD-sNmQXpLitWdwPEYco7NtLC1pkF4acPDaPLaSXhN6o88xUtnIW6JQMzWAj1QGjXK1VHZY4459f7u3NlNdqXauXXMDAMLT63ywwjBK9mlg8RotrDROwwTiV1m4SgUv0b341UQ9eJLBWXlVFMc2IQON5X_L0NDt35cZtiLGOeA',
+          customizable: true,
+          isFlourPriced: false
+        },
+        {
+          id: 'kanda-poha',
+          name: 'Indori Kanda Poha',
+          basePrice: 110,
+          price: 110,
+          desc: 'Fluffy flattened rice tempered with mustard seeds, peanuts, pomegranate & fresh lemon.',
+          image: 'https://lh3.googleusercontent.com/aida/ALJJyrBmywIHMbm-JgbECALsoQ0L9elmZXE4dpLdHE0AAyGAwm4KsCzFJj88SRV7Moy0L9tSRpJ85_r0gnBpNicERyQLr47fgTMU7n3BrlX3xgXMhuR-17aBI19KNJLznR_PYenEcAFsHRQqLLnDPX1lvLSm9M7S6DczpEd9l4CruQnQAUg--t-Tn7bCasbxu2-W-whZzRvIBe2FOKrbcaceyM85K8-jeTLLM3prf-gKLeMrIMJyBHELh3Qyy5Ld',
+          customizable: false,
+          isFlourPriced: false
+        }
+      ],
+      lunch: [
+        {
+          id: 'fresh-roti-lunch',
+          name: 'Fresh Hand-Rolled Roti / Paratha',
+          basePrice: 0,
+          price: 15,
+          desc: 'Stone-ground every morning. Zero maida. Price updates with your chosen flour.',
+          image: 'https://lh3.googleusercontent.com/aida/ALJJyrD-F1dUEofqNU_Aydj2_GpDSt3qKYb4w-wNW0P0BsGnlDtMTeCOZ6nrt9SfD4n143kPiCIrLBBsy5kLEQ3JuD-sNmQXpLitWdwPEYco7NtLC1pkF4acPDaPLaSXhN6o88xUtnIW6JQMzWAj1QGjXK1VHZY4459f7u3NlNdqXauXXMDAMLT63ywwjBK9mlg8RotrDROwwTiV1m4SgUv0b341UQ9eJLBWXlVFMc2IQON5X_L0NDt35cZtiLGOeA',
+          customizable: true,
+          isFlourPriced: true
+        },
+        {
+          id: 'dal-tadka-thali',
+          name: 'Homestyle Dal Tadka & 3 Phulkas',
+          basePrice: 205,
+          price: 220,
+          desc: 'Slow-simmered yellow toor dal with desi ghee tadka, jeera aloo, kachumber & 3 soft phulkas.',
+          image: 'https://lh3.googleusercontent.com/aida/ALJJyrCNPTvNuY7cNBsbTMhUSgnngfX2iAlMLtwHqF0X0IO3sDFvmaW-MN-X3RP7mQ2ofr5LOh7deNBQNfI78-BFZ88G7Os-M4VgR0Ad7DR2FSq0_kG8yzoNK9Sp5stmkGxDb0HyAlR_fFziH3pTjXEPlUK1LGzhJHm3pD4rFMUVCs1I1ww8PIc9bGOGga7tY9PfSG8rEdFL0_LNpxSt5pYcbDWS4clmFg6taW3hEZF4pRdtWrMi00KVh3ikNXoodmKW',
+          customizable: true,
+          isFlourPriced: false
+        },
+        {
+          id: 'paneer-bhurji-combo',
+          name: 'Paneer Bhurji & 2 Parathas',
+          basePrice: 245,
+          price: 260,
+          desc: 'Freshly crumbled malai paneer tossed with tomatoes, ginger & 2 flaky homemade parathas.',
+          image: 'https://lh3.googleusercontent.com/aida/ALJJyrAYtEKxh85N7HSvCeBWDF_goPzAJgds0-wMlGX70XujccBWKhd0EC7Drs1RN7jtcGz7WKJI7upuzRlRuHhrrEMCQtypwC72WQhouSNOMlHkMqwNyC9DlgTm6vfJWXvsMXnJOL6APCnl-7nZTojJBH4bpNDy04yenBCJdaR4VllmJHBpe_rmcKiqpfErdoXWh2uVMkckxoFVq2ZvutlMQniY2_CS65N2Ai2SCTjHl2YNDCdasSU6mUMLfJXtmQ',
+          customizable: true,
+          isFlourPriced: false
+        }
+      ],
+      dinner: [
+        {
+          id: 'fresh-roti-dinner',
+          name: 'Fresh Hand-Rolled Roti / Paratha',
+          basePrice: 0,
+          price: 15,
+          desc: 'Stone-ground every morning. Zero maida. Price updates with your chosen flour.',
+          image: 'https://lh3.googleusercontent.com/aida/ALJJyrD-F1dUEofqNU_Aydj2_GpDSt3qKYb4w-wNW0P0BsGnlDtMTeCOZ6nrt9SfD4n143kPiCIrLBBsy5kLEQ3JuD-sNmQXpLitWdwPEYco7NtLC1pkF4acPDaPLaSXhN6o88xUtnIW6JQMzWAj1QGjXK1VHZY4459f7u3NlNdqXauXXMDAMLT63ywwjBK9mlg8RotrDROwwTiV1m4SgUv0b341UQ9eJLBWXlVFMc2IQON5X_L0NDt35cZtiLGOeA',
+          customizable: true,
+          isFlourPriced: true
+        },
+        {
+          id: 'palak-khichdi',
+          name: 'Palak Moong Dal Khichdi',
+          basePrice: 190,
+          price: 190,
+          desc: 'Comforting spinach & yellow moong khichdi finished with cow ghee, roasted papad & curd.',
+          image: 'https://lh3.googleusercontent.com/aida/ALJJyrCL2E2DtgK8i18u7zOzNsCR47Rmqe4zLJDKW265ncq1o2kN9G_-ocEvrPA2HQjjGUOQnapWU228VkOmyMca0jzxuF4GoSFUgz0mjkleDfcZ2XcaOSOzOnJnt0HQNfeg57OZy0rsYIYOT_qqYUFwlqHWXCZb_xbIyhuRtgYOgdzIkvsiIvBC_uNqIQWTJ8LfQ-UQroRKSrG94kthTMKcTpp6NCMG7Rp8w-h4T8nmcrhttW70vqsdWn0hn6gdyuc',
+          customizable: false,
+          isFlourPriced: false
+        },
+        {
+          id: 'dinner-paneer-paratha',
+          name: 'Paneer Bhurji & 2 Parathas',
+          basePrice: 245,
+          price: 260,
+          desc: 'Protein-rich homemade paneer bhurji paired with two freshly milled whole-grain parathas.',
+          image: 'https://lh3.googleusercontent.com/aida/ALJJyrAYtEKxh85N7HSvCeBWDF_goPzAJgds0-wMlGX70XujccBWKhd0EC7Drs1RN7jtcGz7WKJI7upuzRlRuHhrrEMCQtypwC72WQhouSNOMlHkMqwNyC9DlgTm6vfJWXvsMXnJOL6APCnl-7nZTojJBH4bpNDy04yenBCJdaR4VllmJHBpe_rmcKiqpfErdoXWh2uVMkckxoFVq2ZvutlMQniY2_CS65N2Ai2SCTjHl2YNDCdasSU6mUMLfJXtmQ',
+          customizable: true,
+          isFlourPriced: false
+        }
+      ]
+    };
+
+    let activeMeal = 'lunch';
+    let selectedFlour = 'Khapli';
+    let kitchenStatusIndex = 0;
+    const kitchenStatuses = ['Open Now', 'Taking Pre-orders'];
+    let cart = {
+      'dal-tadka-thali': 1,
+      'fresh-roti-lunch': 2
+    };
+
+    function getSelectedFlourObj() {
+      return FLOURS.find(f => f.name === selectedFlour) || FLOURS[0];
+    }
+
+    function getItemPrice(item) {
+      if (!item.customizable) return item.price;
+      const flour = getSelectedFlourObj();
+      return item.isFlourPriced ? flour.price : item.basePrice + flour.price;
+    }
+
+    function toggleKitchenStatus() {
+      kitchenStatusIndex = (kitchenStatusIndex + 1) % kitchenStatuses.length;
+      document.getElementById('status-text').textContent = kitchenStatuses[kitchenStatusIndex];
+    }
+
+    function selectMeal(meal) {
+      activeMeal = meal;
+      const mealNames = { breakfast: 'Breakfast', lunch: 'Lunch', dinner: 'Dinner' };
+      document.getElementById('menu-section-title').textContent = mealNames[meal] + ' Menu';
+      document.getElementById('panel-menu').setAttribute('aria-labelledby', 'tab-' + meal);
+
+      ['breakfast', 'lunch', 'dinner'].forEach(m => {
+        const tab = document.getElementById('tab-' + m);
+        const isSelected = m === meal;
+        tab.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+        tab.setAttribute('tabindex', isSelected ? '0' : '-1');
+        if (isSelected) {
+          tab.className = 'meal-tab flex flex-col items-center justify-center py-gutter-sm px-gutter-xs rounded-md bg-primary text-on-primary transition-colors duration-state-change';
+        } else {
+          tab.className = 'meal-tab flex flex-col items-center justify-center py-gutter-sm px-gutter-xs rounded-md text-on-surface-variant hover:bg-surface-container-lowest transition-colors duration-state-change';
+        }
+      });
+
+      renderMenu();
+    }
+
+    function selectFlour(flourName) {
+      selectedFlour = flourName;
+      const flour = getSelectedFlourObj();
+      document.getElementById('selected-flour-badge').textContent = flour.name + ' (₹' + flour.price + ')';
+      renderFlours();
+      renderMenu();
+      updateCartBar();
+      saveCartToStorage();
+    }
+
+    function renderFlours() {
+      const bar = document.getElementById('flour-bar');
+      bar.innerHTML = FLOURS.map(f => {
+        const active = f.name === selectedFlour;
+        return `
+          <button
+            type="button"
+            data-component-id="${active ? 'chip-filter-selected' : 'chip-action'}"
+            data-component-type="chip"
+            data-component-variant="${active ? 'filter' : 'action'}"
+            aria-pressed="${active ? 'true' : 'false'}"
+            onclick="selectFlour('${f.name}')"
+            class="shrink-0 inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full border transition-colors duration-state-change ${
+              active
+                ? 'bg-primary text-on-primary border-primary'
+                : 'bg-surface-container-lowest text-on-surface border-outline-variant hover:border-primary'
+            }"
+          >
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">${f.name}</span>
+            <span class="font-mono text-label-sm tabular-nums ${active ? 'opacity-95' : 'text-primary'}" data-design-text-token="label-sm">₹${f.price}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function updateQty(id, delta) {
+      const current = cart[id] || 0;
+      const next = Math.max(0, current + delta);
+      if (next === 0) {
+        delete cart[id];
+      } else {
+        cart[id] = next;
+      }
+      renderMenu();
+      updateCartBar();
+      saveCartToStorage();
+    }
+
+    function renderMenu() {
+      const items = MENU_ITEMS[activeMeal] || [];
+      document.getElementById('menu-count').textContent = items.length + (items.length === 1 ? ' fresh dish' : ' fresh dishes');
+
+      const list = document.getElementById('menu-list');
+      list.innerHTML = items.map(item => {
+        const qty = cart[item.id] || 0;
+        const unitPrice = getItemPrice(item);
+        const flourTag = item.customizable
+          ? `<span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm w-fit" data-design-text-token="label-sm">
+               <span class="material-symbols-outlined text-body-md" aria-hidden="true">grain</span>
+               <span>${selectedFlour} Atta</span>
+             </span>`
+          : '';
+
+        const actionBtn = qty === 0
+          ? `<button
+               type="button"
+               onclick="updateQty('${item.id}', 1)"
+               data-component-id="button-secondary"
+               data-component-type="button"
+               data-component-variant="secondary"
+               class="bg-surface-container-lowest text-primary border border-primary px-gutter-lg py-gutter-xs rounded-md font-label text-label-lg shadow-sm hover:bg-primary-container transition-colors duration-state-change"
+             >
+               <span data-design-text-token="label-lg">+ ADD</span>
+             </button>`
+          : `<div class="inline-flex items-center bg-primary text-on-primary rounded-md shadow-sm overflow-hidden">
+               <button type="button" aria-label="Decrease quantity" onclick="updateQty('${item.id}', -1)" class="px-gutter-sm py-gutter-xs font-label text-label-lg hover:bg-success">−</button>
+               <span class="px-gutter-sm py-gutter-xs font-mono text-mono-md tabular-nums" data-design-text-token="mono-md">${qty}</span>
+               <button type="button" aria-label="Increase quantity" onclick="updateQty('${item.id}', 1)" class="px-gutter-sm py-gutter-xs font-label text-label-lg hover:bg-success">+</button>
+             </div>`;
+
+        return `
+          <article
+            data-component-id="card-action"
+            data-component-type="card"
+            data-component-variant="action"
+            class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg shadow-sm grid grid-cols-[1fr_112px] gap-gutter-md items-start"
+          >
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center gap-gutter-xs">
+                <span class="w-4 h-4 border border-success rounded-sm inline-flex items-center justify-center shrink-0" title="100% Pure Veg">
+                  <span class="w-2 h-2 rounded-full bg-success"></span>
+                </span>
+                ${flourTag}
+              </div>
+              <h3 class="font-title text-title-md text-on-surface text-balance" data-design-text-token="title-md">${item.name}</h3>
+              <span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">₹${unitPrice}</span>
+              <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">${item.desc}</p>
+            </div>
+
+            <div class="flex flex-col items-center gap-gutter-sm">
+              <img
+                src="${item.image}"
+                alt="${item.name}"
+                class="w-28 h-24 rounded-md object-cover border border-outline-variant"
+              >
+              ${actionBtn}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function getAllItemsMap() {
+      const map = {};
+      Object.values(MENU_ITEMS).flat().forEach(item => { map[item.id] = item; });
+      return map;
+    }
+
+    function updateCartBar() {
+      const allMap = getAllItemsMap();
+      let count = 0;
+      let total = 0;
+      Object.entries(cart).forEach(([id, qty]) => {
+        if (allMap[id]) {
+          count += qty;
+          total += getItemPrice(allMap[id]) * qty;
+        }
+      });
+
+      const wrapper = document.getElementById('cart-bar-wrapper');
+      if (count === 0) {
+        wrapper.setAttribute('hidden', '');
+      } else {
+        wrapper.removeAttribute('hidden');
+        document.getElementById('cart-summary-count').textContent = count + (count === 1 ? ' item' : ' items') + ' • ' + selectedFlour + ' Atta';
+        document.getElementById('cart-summary-total').textContent = '₹' + total;
+      }
+    }
+
+    function saveCartToStorage() {
+      try {
+        localStorage.setItem('flourish_cart', JSON.stringify({ cart, selectedFlour }));
+      } catch (e) {}
+    }
+
+    renderFlours();
+    renderMenu();
+    updateCartBar();
+  </script>
+
+
+</body></html>

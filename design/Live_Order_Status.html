@@ -1,0 +1,233 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Order Status — Flourish Kitchen</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="6839f9d617609008===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'forest-green': '#2E5E2E',
+        'warm-gold': '#C49A45',
+        'soft-cream': '#FAF8F2',
+        'primary': '#2E5E2E',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#ECF3E6',
+        'on-primary-container': '#05390D',
+        'secondary': '#C49A45',
+        'on-secondary': '#261900',
+        'secondary-container': '#FFEFD6',
+        'on-secondary-container': '#412D00',
+        'surface': '#FAF8F2',
+        'on-surface': '#1B1C19',
+        'on-surface-variant': '#474743',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F2F1EB',
+        'surface-container': '#E4E2DD',
+        'outline': '#777772',
+        'outline-variant': '#C8C6C1',
+        'success': '#215022',
+        'on-success': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '28px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Playfair"', 'sans-serif'],
+        'headline': ['"Instrument Sans"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-screen max-w-md mx-auto bg-surface flex flex-col pb-gutter-xl">
+
+    <!-- Header -->
+    <header class="bg-surface-container-lowest border-b border-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md sticky top-0 z-20">
+      <div class="flex items-center gap-gutter-md">
+        <a href="../menu-ordering/FlourishMenu.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Back to menu" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-low text-on-surface hover:bg-primary-container transition-colors duration-state-change shrink-0">
+          <span class="material-symbols-outlined text-title-md">arrow_back</span>
+        </a>
+        <div class="flex flex-col">
+          <h1 class="font-display text-headline-lg text-on-surface leading-tight" data-design-text-token="headline-lg">Order Status</h1>
+          <p class="font-mono text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Order #FK-1048</p>
+        </div>
+      </div>
+
+      <a href="../kitchen-cook/KitchenCookView.html" class="px-gutter-md py-gutter-xs rounded-full bg-surface-container-low text-on-surface font-label text-label-sm hover:bg-primary-container transition-colors duration-state-change shrink-0">
+        <span data-design-text-token="label-sm">Cook View</span>
+      </a>
+    </header>
+
+    <main class="flex flex-col gap-gutter-lg px-page-margin pt-gutter-lg">
+
+      <!-- State 1: Preparing Banner -->
+      <section id="status-preparing" aria-label="Preparing order" class="bg-secondary-container border border-secondary rounded-lg p-gutter-xl flex flex-col items-center text-center gap-gutter-md">
+        <div class="w-14 h-14 rounded-full bg-surface-container-lowest border border-secondary flex items-center justify-center text-on-secondary-container">
+          <span class="material-symbols-outlined text-headline-lg">skillet</span>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-on-secondary-container" data-design-text-token="label-sm">FRESHLY PREPARING</span>
+          <h2 class="font-headline text-headline-md text-on-secondary-container text-balance" data-design-text-token="headline-md">
+            Thank you for your order!
+          </h2>
+          <p class="font-body text-body-md text-on-secondary-container text-pretty" data-design-text-token="body-md">
+            Please allow us 20 to 25 min to prepare your order, will let you know once it&#39;s ready.
+          </p>
+        </div>
+      </section>
+
+      <!-- State 2: Ready for Pickup / Rapido Alert Banner -->
+      <section id="status-ready" hidden aria-label="Ready for pickup" class="bg-primary text-on-primary rounded-lg p-gutter-xl shadow-md flex flex-col items-center text-center gap-gutter-md">
+        <div class="w-14 h-14 rounded-full bg-secondary text-on-secondary flex items-center justify-center">
+          <span class="material-symbols-outlined text-headline-lg">two_wheeler</span>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-mono text-label-sm opacity-90" data-design-text-token="label-sm">ORDER #FK-1048</span>
+          <h2 class="font-headline text-headline-md text-on-primary text-balance" data-design-text-token="headline-md">
+            It&#39;s Ready for Pickup! Please book your Rapido now.
+          </h2>
+          <p class="font-body text-body-sm opacity-90 text-pretty" data-design-text-token="body-sm">
+            Pickup Address: Flourish Kitchen by Chef Sonam, Ground Floor, 14th Main, Indiranagar.
+          </p>
+        </div>
+      </section>
+
+      <!-- Interactive Demo Switcher -->
+      <div class="bg-surface-container-low rounded-lg p-gutter-md flex items-center justify-between gap-gutter-sm">
+        <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Preview cook status update:</span>
+        <button id="toggle-ready-btn" type="button" onclick="toggleReadyPreview()" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="bg-surface-container-lowest text-primary border border-primary px-gutter-md py-gutter-xs rounded-md font-label text-label-sm hover:bg-primary-container transition-colors duration-state-change">
+          <span id="toggle-ready-label" data-design-text-token="label-sm">Simulate &#34;Mark Ready&#34;</span>
+        </button>
+      </div>
+
+      <!-- Order Summary Card -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+        <header class="flex items-center justify-between border-b border-surface-container-low pb-gutter-sm">
+          <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Order Summary</h3>
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Khapli Atta</span>
+        </header>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">1× Homestyle Dal Tadka &amp; 3 Phulkas</span>
+            <span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">₹220</span>
+          </div>
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">2× Fresh Hand-Rolled Roti (Khapli)</span>
+            <span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">₹30</span>
+          </div>
+        </div>
+
+        <footer class="flex items-center justify-between pt-gutter-sm border-t border-outline-variant">
+          <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Paid via UPI</span>
+          <span class="font-mono text-headline-md text-primary tabular-nums" data-design-text-token="headline-md">₹250</span>
+        </footer>
+      </article>
+
+    </main>
+  </div>
+
+  <script>
+    let isReady = false;
+
+    function applyReadyState(ready) {
+      isReady = ready;
+      const prep = document.getElementById('status-preparing');
+      const readyCard = document.getElementById('status-ready');
+      const btnLabel = document.getElementById('toggle-ready-label');
+
+      if (ready) {
+        prep.setAttribute('hidden', '');
+        readyCard.removeAttribute('hidden');
+        btnLabel.textContent = 'Reset to Preparing';
+      } else {
+        readyCard.setAttribute('hidden', '');
+        prep.removeAttribute('hidden');
+        btnLabel.textContent = 'Simulate "Mark Ready"';
+      }
+    }
+
+    function toggleReadyPreview() {
+      applyReadyState(!isReady);
+      try {
+        localStorage.setItem('flourish_order_ready', isReady ? 'true' : 'false');
+      } catch (e) {}
+    }
+
+    try {
+      if (localStorage.getItem('flourish_order_ready') === 'true') {
+        applyReadyState(true);
+      }
+    } catch (e) {}
+  </script>
+
+
+</body></html>

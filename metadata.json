@@ -1,0 +1,6 @@
+{
+  "name": "Flourish Kitchen by Chef Sonam",
+  "description": "Homemade cloud kitchen menu ordering with custom freshly-milled flour selection, UPI checkout, live order status, kitchen KOT, and daily menu editor.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

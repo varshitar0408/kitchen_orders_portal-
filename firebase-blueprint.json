@@ -1,0 +1,358 @@
+{
+  "entities": {
+    "KitchenConfig": {
+      "title": "KitchenConfig",
+      "description": "Global live open/pre-order kitchen status for Flourish Kitchen.",
+      "type": "object",
+      "properties": {
+        "kitchenStatus": {
+          "type": "string",
+          "enum": ["Open Now", "Taking Pre-orders"],
+          "maxLength": 24,
+          "description": "Whether the kitchen is currently Open Now or Taking Pre-orders."
+        },
+        "deliveryFee": {
+          "type": "number",
+          "description": "Default flat delivery fee in INR (0 to 500)."
+        },
+        "deliveryTiers": {
+          "type": "array",
+          "description": "Optional distance-based delivery fee tiers (up to 10 slabs)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last kitchen status change."
+        }
+      },
+      "required": ["kitchenStatus", "updatedAt"]
+    },
+    "DeliveryTier": {
+      "title": "DeliveryTier",
+      "description": "Distance-based delivery pricing slab.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Unique tier identifier."
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "Customer-facing distance label such as Within 3 km."
+        },
+        "maxKm": {
+          "type": "number",
+          "description": "Maximum distance in km (1 to 100)."
+        },
+        "fee": {
+          "type": "number",
+          "description": "Delivery charge in INR (0 to 500)."
+        }
+      },
+      "required": ["id", "label", "maxKm", "fee"]
+    },
+    "Dish": {
+      "title": "Dish",
+      "description": "A pure-veg menu dish belonging to a meal slot.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Unique dish identifier."
+        },
+        "meal": {
+          "type": "string",
+          "enum": ["breakfast", "lunch", "dinner", "extras"],
+          "maxLength": 16,
+          "description": "Meal slot containing the dish."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Display name of the dish."
+        },
+        "basePrice": {
+          "type": "integer",
+          "description": "Base price in INR before flour premium."
+        },
+        "price": {
+          "type": "integer",
+          "description": "Default price in INR."
+        },
+        "desc": {
+          "type": "string",
+          "maxLength": 400,
+          "description": "Homestyle description of the dish."
+        },
+        "image": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Optional image URL."
+        },
+        "customizable": {
+          "type": "boolean",
+          "description": "Whether fresh flour selection applies."
+        },
+        "isFlourPriced": {
+          "type": "boolean",
+          "description": "Whether total price equals chosen flour price."
+        },
+        "available": {
+          "type": "boolean",
+          "description": "Whether dish is currently available to order."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when dish was created or modified."
+        }
+      },
+      "required": [
+        "id",
+        "meal",
+        "name",
+        "basePrice",
+        "price",
+        "desc",
+        "image",
+        "customizable",
+        "isFlourPriced",
+        "available",
+        "updatedAt"
+      ]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Verified customer food order with payment reference and preparation status.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 40,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Order identifier such as FK-1049."
+        },
+        "customerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Authenticated Firebase UID of the customer who placed the order."
+        },
+        "customerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "Customer full name."
+        },
+        "customerEmail": {
+          "type": "string",
+          "maxLength": 160,
+          "description": "Optional verified Google email address of the customer for order email notifications."
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 20,
+          "pattern": "^[0-9+\\-\\s]{10,20}$",
+          "description": "Customer phone number."
+        },
+        "orderType": {
+          "type": "string",
+          "enum": ["dine_in", "delivery", "self_pickup"],
+          "maxLength": 16,
+          "description": "Order fulfillment mode."
+        },
+        "address": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300,
+          "description": "Delivery address or dine-in/pickup note."
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Cooking or allergy instructions."
+        },
+        "utr": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 64,
+          "pattern": "^([1-9][0-9]{11}|pay_[A-Za-z0-9]+)$",
+          "description": "Unique 12-digit UPI UTR or verified Razorpay payment reference."
+        },
+        "paymentStatus": {
+          "type": "string",
+          "enum": ["received"],
+          "maxLength": 16,
+          "description": "Payment verification status (must be received)."
+        },
+        "flourName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 50,
+          "description": "Selected fresh-milled atta."
+        },
+        "mealSlot": {
+          "type": "string",
+          "enum": ["breakfast", "lunch", "dinner", "extras"],
+          "maxLength": 16,
+          "description": "Meal slot ordered from."
+        },
+        "items": {
+          "type": "array",
+          "description": "Line items included in the order (1 to 25 items)."
+        },
+        "subtotal": {
+          "type": "number",
+          "description": "Items subtotal in INR."
+        },
+        "deliveryFee": {
+          "type": "number",
+          "description": "Delivery fee in INR (0 to 500)."
+        },
+        "deliveryTierLabel": {
+          "type": "string",
+          "maxLength": 60,
+          "description": "Optional selected distance slab label for delivery orders."
+        },
+        "total": {
+          "type": "number",
+          "description": "Authoritative order total in INR."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["queued", "preparing", "ready"],
+          "maxLength": 16,
+          "description": "Kitchen preparation status (queued before kitchen opens, then preparing, then ready)."
+        },
+        "smsNotification": {
+          "type": "object",
+          "description": "Optional WhatsApp/SMS dispatch audit metadata when started or marked ready."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": [
+        "id",
+        "customerUid",
+        "customerName",
+        "phone",
+        "orderType",
+        "address",
+        "notes",
+        "utr",
+        "paymentStatus",
+        "flourName",
+        "mealSlot",
+        "items",
+        "subtotal",
+        "deliveryFee",
+        "total",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UsedUtr": {
+      "title": "UsedUtr",
+      "description": "Atomic lock preventing duplicate reuse of a UPI UTR or payment reference.",
+      "type": "object",
+      "properties": {
+        "utr": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 64,
+          "pattern": "^([1-9][0-9]{11}|pay_[A-Za-z0-9]+)$",
+          "description": "Claimed UPI UTR or payment ID."
+        },
+        "orderId": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 40,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Order ID that claimed this payment reference."
+        },
+        "claimedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of customer claiming this payment reference."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when UTR lock was claimed."
+        }
+      },
+      "required": ["utr", "orderId", "claimedBy", "createdAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Authorized kitchen staff, office manager, or owner record.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of authorized operator."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["owner", "manager", "kitchen"],
+          "maxLength": 16,
+          "description": "Staff role."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when access was granted."
+        }
+      },
+      "required": ["uid", "role", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/kitchen/config": {
+      "schema": { "$ref": "#/entities/KitchenConfig" },
+      "description": "Live Open/Pre-orders configuration."
+    },
+    "/dishes/{dishId}": {
+      "schema": { "$ref": "#/entities/Dish" },
+      "description": "Live daily menu dishes managed by owner/manager."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Paid customer orders tracked by customerUid and managed by kitchen/manager/owner."
+    },
+    "/usedUtrs/{utrId}": {
+      "schema": { "$ref": "#/entities/UsedUtr" },
+      "description": "Immutable uniqueness guard for UPI UTRs and payment references."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Authorized owner, manager, and kitchen staff accounts."
+    }
+  }
+}

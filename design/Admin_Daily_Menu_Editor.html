@@ -1,0 +1,367 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daily Menu Editor — Flourish Kitchen Admin</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="6839f9d617609008===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'forest-green': '#2E5E2E',
+        'warm-gold': '#C49A45',
+        'soft-cream': '#FAF8F2',
+        'primary': '#2E5E2E',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#ECF3E6',
+        'on-primary-container': '#05390D',
+        'secondary': '#C49A45',
+        'on-secondary': '#261900',
+        'secondary-container': '#FFEFD6',
+        'on-secondary-container': '#412D00',
+        'surface': '#FAF8F2',
+        'on-surface': '#1B1C19',
+        'on-surface-variant': '#474743',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F2F1EB',
+        'surface-container': '#E4E2DD',
+        'outline': '#777772',
+        'outline-variant': '#C8C6C1',
+        'success': '#215022',
+        'on-success': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '28px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Playfair"', 'sans-serif'],
+        'headline': ['"Instrument Sans"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-screen max-w-md mx-auto bg-surface flex flex-col pb-gutter-xl">
+
+    <!-- Header -->
+    <header class="bg-surface-container-lowest border-b border-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md sticky top-0 z-20">
+      <div class="flex items-center gap-gutter-md">
+        <a href="../menu-ordering/FlourishMenu.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Back to customer menu" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-low text-on-surface hover:bg-primary-container transition-colors duration-state-change shrink-0">
+          <span class="material-symbols-outlined text-title-md">arrow_back</span>
+        </a>
+        <div class="flex flex-col">
+          <h1 class="font-display text-headline-lg text-on-surface leading-tight" data-design-text-token="headline-lg">Daily Menu Editor</h1>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Chef Sonam • Kitchen Admin</p>
+        </div>
+      </div>
+
+      <span class="px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm shrink-0" data-design-text-token="label-sm">
+        Today
+      </span>
+    </header>
+
+    <main class="flex flex-col gap-gutter-lg px-page-margin pt-gutter-lg">
+
+      <!-- Quick Stats Row -->
+      <section aria-label="Menu summary" class="grid grid-cols-3 gap-gutter-sm">
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-md flex flex-col items-center">
+          <span id="stat-total" class="font-mono text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">3</span>
+          <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Dishes</span>
+        </div>
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-md flex flex-col items-center">
+          <span id="stat-available" class="font-mono text-headline-md text-success tabular-nums" data-design-text-token="headline-md">2</span>
+          <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Available</span>
+        </div>
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-md flex flex-col items-center">
+          <span id="stat-soldout" class="font-mono text-headline-md text-error tabular-nums" data-design-text-token="headline-md">1</span>
+          <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Sold Out</span>
+        </div>
+      </section>
+
+      <!-- Meal-Time Tabs -->
+      <section aria-label="Meal times">
+        <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="w-full">
+          <div role="tablist" aria-label="Admin meal tabs" class="grid grid-cols-4 gap-gutter-xs bg-surface-container-low p-gutter-xs rounded-lg">
+            <button role="tab" id="admin-tab-breakfast" aria-selected="false" tabindex="-1" onclick="selectAdminMeal(&#39;breakfast&#39;)" class="py-gutter-sm px-gutter-xs rounded-md font-label text-label-sm text-on-surface-variant hover:bg-surface-container-lowest transition-colors duration-state-change">
+              <span data-design-text-token="label-sm">Breakfast</span>
+            </button>
+            <button role="tab" id="admin-tab-lunch" aria-selected="true" tabindex="0" onclick="selectAdminMeal(&#39;lunch&#39;)" class="py-gutter-sm px-gutter-xs rounded-md font-label text-label-sm bg-primary text-on-primary transition-colors duration-state-change">
+              <span data-design-text-token="label-sm">Lunch</span>
+            </button>
+            <button role="tab" id="admin-tab-dinner" aria-selected="false" tabindex="-1" onclick="selectAdminMeal(&#39;dinner&#39;)" class="py-gutter-sm px-gutter-xs rounded-md font-label text-label-sm text-on-surface-variant hover:bg-surface-container-lowest transition-colors duration-state-change">
+              <span data-design-text-token="label-sm">Dinner</span>
+            </button>
+            <button role="tab" id="admin-tab-extras" aria-selected="false" tabindex="-1" onclick="selectAdminMeal(&#39;extras&#39;)" class="py-gutter-sm px-gutter-xs rounded-md font-label text-label-sm text-on-surface-variant hover:bg-surface-container-lowest transition-colors duration-state-change">
+              <span data-design-text-token="label-sm">Extras</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Action Controls -->
+      <section aria-label="Menu actions" class="flex items-center justify-between gap-gutter-sm flex-wrap">
+        <button type="button" onclick="toggleAddForm()" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center gap-gutter-xs bg-primary text-on-primary px-gutter-lg py-gutter-sm rounded-full font-label text-label-lg transition-colors duration-state-change hover:bg-success">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+          <span data-design-text-token="label-lg">Add New Dish</span>
+        </button>
+
+        <button type="button" onclick="clearYesterdayMenu()" data-component-id="button-destructive" data-component-type="button" data-component-variant="destructive" class="inline-flex items-center gap-gutter-xs bg-error-container text-on-error-container px-gutter-md py-gutter-sm rounded-full font-label text-label-lg transition-colors duration-state-change hover:opacity-90">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete_sweep</span>
+          <span data-design-text-token="label-lg">Clear Yesterday&#39;s Menu</span>
+        </button>
+      </section>
+
+      <!-- Add Dish Inline Drawer -->
+      <section id="add-dish-form" hidden class="bg-surface-container-lowest border border-primary rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+        <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Add Dish to Today&#39;s Menu</h2>
+        <div class="grid grid-cols-[1fr_104px] gap-gutter-sm">
+          <input id="new-dish-name" type="text" placeholder="Dish name (e.g., Bhindi Masala)" class="w-full rounded-md bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-on-surface">
+          <input id="new-dish-price" type="number" inputmode="numeric" placeholder="₹ Price" class="w-full rounded-md bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-mono text-mono-md text-on-surface">
+        </div>
+        <div class="flex items-center justify-end gap-gutter-sm">
+          <button type="button" onclick="toggleAddForm()" class="px-gutter-md py-gutter-xs rounded-full font-label text-label-sm text-on-surface-variant">Cancel</button>
+          <button type="button" onclick="saveNewDish()" class="bg-primary text-on-primary px-gutter-lg py-gutter-xs rounded-full font-label text-label-lg">Save Dish</button>
+        </div>
+      </section>
+
+      <!-- Dish List -->
+      <section aria-label="Dishes list" class="flex flex-col gap-gutter-md" id="admin-dish-list">
+        <!-- Rendered by JS -->
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    const adminData = {
+      breakfast: [
+        { id: 'b1', name: 'Fresh Methi Thepla (3 pcs)', price: 140, available: true, flourTag: true },
+        { id: 'b2', name: 'Indori Kanda Poha', price: 110, available: true, flourTag: false }
+      ],
+      lunch: [
+        { id: 'l1', name: 'Homestyle Dal Tadka & 3 Phulkas', price: 220, available: true, flourTag: true },
+        { id: 'l2', name: 'Paneer Bhurji & 2 Parathas', price: 260, available: true, flourTag: true },
+        { id: 'l3', name: 'Fresh Methi Thepla (3 pcs)', price: 140, available: false, flourTag: true }
+      ],
+      dinner: [
+        { id: 'd1', name: 'Palak Moong Dal Khichdi', price: 190, available: true, flourTag: false },
+        { id: 'd2', name: 'Paneer Bhurji & 2 Parathas', price: 260, available: true, flourTag: true }
+      ],
+      extras: [
+        { id: 'e1', name: 'Homemade White Butter (50g)', price: 45, available: true, flourTag: false },
+        { id: 'e2', name: 'Mint Coriander Chutney', price: 30, available: true, flourTag: false },
+        { id: 'e3', name: 'Roasted Masala Papad', price: 25, available: true, flourTag: false }
+      ]
+    };
+
+    let currentMeal = 'lunch';
+
+    function selectAdminMeal(meal) {
+      currentMeal = meal;
+      ['breakfast', 'lunch', 'dinner', 'extras'].forEach(m => {
+        const btn = document.getElementById('admin-tab-' + m);
+        const active = m === meal;
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        btn.setAttribute('tabindex', active ? '0' : '-1');
+        btn.className = active
+          ? 'py-gutter-sm px-gutter-xs rounded-md font-label text-label-sm bg-primary text-on-primary transition-colors duration-state-change'
+          : 'py-gutter-sm px-gutter-xs rounded-md font-label text-label-sm text-on-surface-variant hover:bg-surface-container-lowest transition-colors duration-state-change';
+      });
+      renderAdminList();
+    }
+
+    function toggleAvailability(id) {
+      const dish = adminData[currentMeal].find(d => d.id === id);
+      if (dish) {
+        dish.available = !dish.available;
+        renderAdminList();
+      }
+    }
+
+    function updatePrice(id, newVal) {
+      const dish = adminData[currentMeal].find(d => d.id === id);
+      const parsed = parseInt(newVal, 10);
+      if (dish && !isNaN(parsed) && parsed > 0) {
+        dish.price = parsed;
+      }
+    }
+
+    function toggleAddForm() {
+      const form = document.getElementById('add-dish-form');
+      if (form.hasAttribute('hidden')) {
+        form.removeAttribute('hidden');
+      } else {
+        form.setAttribute('hidden', '');
+      }
+    }
+
+    function saveNewDish() {
+      const nameInput = document.getElementById('new-dish-name');
+      const priceInput = document.getElementById('new-dish-price');
+      const name = nameInput.value.trim();
+      const price = parseInt(priceInput.value, 10);
+      if (!name || isNaN(price) || price <= 0) return;
+
+      adminData[currentMeal].unshift({
+        id: 'custom-' + Date.now(),
+        name,
+        price,
+        available: true,
+        flourTag: true
+      });
+      nameInput.value = '';
+      priceInput.value = '';
+      toggleAddForm();
+      renderAdminList();
+    }
+
+    function clearYesterdayMenu() {
+      adminData[currentMeal] = [];
+      renderAdminList();
+    }
+
+    function renderAdminList() {
+      const list = adminData[currentMeal];
+      const availableCount = list.filter(d => d.available).length;
+      const soldOutCount = list.length - availableCount;
+
+      document.getElementById('stat-total').textContent = list.length;
+      document.getElementById('stat-available').textContent = availableCount;
+      document.getElementById('stat-soldout').textContent = soldOutCount;
+
+      const container = document.getElementById('admin-dish-list');
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-xl text-center flex flex-col items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-headline-lg text-on-surface-variant">restaurant_menu</span>
+            <p class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Menu cleared for ${currentMeal}</p>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Tap "Add New Dish" to build today's fresh lineup.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = list.map(dish => `
+        <article
+          data-component-id="card-action"
+          data-component-type="card"
+          data-component-variant="action"
+          class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md"
+        >
+          <div class="flex items-start justify-between gap-gutter-sm">
+            <div class="flex items-start gap-gutter-sm">
+              <span class="w-4 h-4 mt-1 border border-success rounded-sm inline-flex items-center justify-center shrink-0">
+                <span class="w-2 h-2 rounded-full bg-success"></span>
+              </span>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">${dish.name}</h3>
+                ${dish.flourTag ? '<span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Supports fresh flour selection</span>' : ''}
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onclick="toggleAvailability('${dish.id}')"
+              class="px-gutter-md py-gutter-xs rounded-full font-label text-label-sm shrink-0 transition-colors duration-state-change ${
+                dish.available
+                  ? 'bg-primary-container text-on-primary-container'
+                  : 'bg-error-container text-on-error-container'
+              }"
+            >
+              <span data-design-text-token="label-sm">${dish.available ? 'Available' : 'Sold Out'}</span>
+            </button>
+          </div>
+
+          <footer class="flex items-center justify-between pt-gutter-sm border-t border-surface-container-low">
+            <label class="inline-flex items-center gap-gutter-xs">
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Price (₹)</span>
+              <input
+                type="number"
+                value="${dish.price}"
+                onchange="updatePrice('${dish.id}', this.value)"
+                class="w-20 rounded-sm bg-surface-container-low border border-outline-variant px-gutter-sm py-gutter-xs font-mono text-mono-md text-on-surface tabular-nums"
+              >
+            </label>
+            <button
+              type="button"
+              onclick="toggleAvailability('${dish.id}')"
+              class="font-label text-label-sm text-primary hover:underline"
+            >
+              <span data-design-text-token="label-sm">${dish.available ? 'Mark Sold Out' : 'Mark Available'}</span>
+            </button>
+          </footer>
+        </article>
+      `).join('');
+    }
+
+    renderAdminList();
+  </script>
+
+
+</body></html>

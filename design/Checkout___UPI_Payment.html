@@ -1,0 +1,345 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout &amp; UPI Payment — Flourish Kitchen</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="6839f9d617609008===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'forest-green': '#2E5E2E',
+        'warm-gold': '#C49A45',
+        'soft-cream': '#FAF8F2',
+        'primary': '#2E5E2E',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#ECF3E6',
+        'on-primary-container': '#05390D',
+        'secondary': '#C49A45',
+        'on-secondary': '#261900',
+        'secondary-container': '#FFEFD6',
+        'on-secondary-container': '#412D00',
+        'surface': '#FAF8F2',
+        'on-surface': '#1B1C19',
+        'on-surface-variant': '#474743',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F2F1EB',
+        'surface-container': '#E4E2DD',
+        'outline': '#777772',
+        'outline-variant': '#C8C6C1',
+        'success': '#215022',
+        'on-success': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '28px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Playfair"', 'sans-serif'],
+        'headline': ['"Instrument Sans"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-screen max-w-md mx-auto bg-surface flex flex-col pb-gutter-xl">
+
+    <!-- Contextual Header -->
+    <header class="bg-surface-container-lowest border-b border-outline-variant px-page-margin py-gutter-md flex items-center gap-gutter-md sticky top-0 z-20">
+      <a href="../menu-ordering/FlourishMenu.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Back to menu" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-low text-on-surface hover:bg-primary-container transition-colors duration-state-change shrink-0">
+        <span class="material-symbols-outlined text-title-md">arrow_back</span>
+      </a>
+      <div class="flex flex-col">
+        <h1 class="font-display text-headline-lg text-on-surface leading-tight" data-design-text-token="headline-lg">Checkout &amp; UPI</h1>
+        <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Flourish Kitchen • 100% Pure Veg</p>
+      </div>
+    </header>
+
+    <main class="flex flex-col gap-gutter-lg px-page-margin pt-gutter-lg">
+
+      <!-- Order Summary Card -->
+      <section aria-label="Order Summary">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between border-b border-surface-container-low pb-gutter-sm">
+            <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Your Fresh Order</h2>
+            <span id="order-flour-pill" class="px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">
+              Khapli Atta
+            </span>
+          </header>
+
+          <div id="order-items" class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="w-3.5 h-3.5 border border-success rounded-sm inline-flex items-center justify-center shrink-0">
+                  <span class="w-1.5 h-1.5 rounded-full bg-success"></span>
+                </span>
+                <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">1× Homestyle Dal Tadka &amp; 3 Phulkas</span>
+              </div>
+              <span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">₹220</span>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="w-3.5 h-3.5 border border-success rounded-sm inline-flex items-center justify-center shrink-0">
+                  <span class="w-1.5 h-1.5 rounded-full bg-success"></span>
+                </span>
+                <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">1× Fresh Methi Thepla (3 pcs)</span>
+              </div>
+              <span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">₹140</span>
+            </div>
+          </div>
+
+          <footer class="flex items-center justify-between pt-gutter-sm border-t border-outline-variant">
+            <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Total Payable</span>
+            <span id="order-total" class="font-mono text-headline-md text-primary tabular-nums" data-design-text-token="headline-md">₹360</span>
+          </footer>
+        </article>
+      </section>
+
+      <!-- Delivery Details Form -->
+      <section aria-label="Delivery Details" class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+        <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Delivery Details</h2>
+
+        <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs w-full">
+          <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Customer Name</span>
+          <input id="cust-name" type="text" placeholder="e.g., Ananya Sharma" class="w-full rounded-md bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary">
+        </label>
+
+        <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs w-full">
+          <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Phone Number</span>
+          <div class="relative flex items-center">
+            <span aria-hidden="true" class="material-symbols-outlined text-title-md text-on-surface-variant absolute left-3">call</span>
+            <input id="cust-phone" type="tel" inputmode="numeric" placeholder="10-digit WhatsApp number" class="w-full rounded-md bg-surface-container-lowest border border-outline-variant pl-10 pr-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary">
+          </div>
+        </label>
+
+        <label class="flex flex-col gap-gutter-xs w-full">
+          <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Delivery Address</span>
+          <textarea id="cust-address" rows="2" placeholder="Flat no., building, street, landmark" class="w-full rounded-md bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary"></textarea>
+        </label>
+
+        <label class="flex flex-col gap-gutter-xs w-full">
+          <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Special Instructions</span>
+          <input id="cust-notes" type="text" placeholder="e.g., Less spice, ring bell once" class="w-full rounded-md bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary">
+        </label>
+      </section>
+
+      <!-- UPI Payment Card -->
+      <section aria-label="UPI Payment">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col">
+              <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">SCAN &amp; PAY VIA UPI</span>
+              <h2 class="font-title text-title-md text-on-surface text-balance" data-design-text-token="title-md">FF FOODS &amp; WELLNESS PVT LTD</h2>
+            </div>
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">
+              Zero Fee
+            </span>
+          </header>
+
+          <!-- Scannable QR Code Area -->
+          <div class="bg-surface rounded-md border border-outline-variant p-gutter-lg flex flex-col items-center gap-gutter-sm">
+            <div class="bg-surface-container-lowest p-gutter-md rounded-md border border-outline-variant">
+              <svg width="148" height="148" viewBox="0 0 37 37" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="UPI QR Code for FF FOODS &amp; WELLNESS PVT LTD">
+                <rect width="37" height="37" fill="#FFFFFF"></rect>
+                <!-- Top-left finder -->
+                <rect x="2" y="2" width="9" height="9" stroke="#1B1C19" stroke-width="1.5"></rect>
+                <rect x="4.5" y="4.5" width="4" height="4" fill="#2E5E2E"></rect>
+                <!-- Top-right finder -->
+                <rect x="26" y="2" width="9" height="9" stroke="#1B1C19" stroke-width="1.5"></rect>
+                <rect x="28.5" y="4.5" width="4" height="4" fill="#2E5E2E"></rect>
+                <!-- Bottom-left finder -->
+                <rect x="2" y="26" width="9" height="9" stroke="#1B1C19" stroke-width="1.5"></rect>
+                <rect x="4.5" y="28.5" width="4" height="4" fill="#2E5E2E"></rect>
+                <!-- Data modules -->
+                <rect x="14" y="2" width="2" height="2" fill="#1B1C19"></rect>
+                <rect x="18" y="2" width="2" height="4" fill="#1B1C19"></rect>
+                <rect x="22" y="4" width="2" height="2" fill="#1B1C19"></rect>
+                <rect x="14" y="6" width="2" height="4" fill="#1B1C19"></rect>
+                <rect x="18" y="8" width="4" height="2" fill="#1B1C19"></rect>
+                <rect x="2" y="14" width="4" height="2" fill="#1B1C19"></rect>
+                <rect x="8" y="14" width="2" height="4" fill="#1B1C19"></rect>
+                <rect x="4" y="18" width="2" height="4" fill="#1B1C19"></rect>
+                <rect x="12" y="14" width="3" height="2" fill="#1B1C19"></rect>
+                <rect x="16" y="16" width="5" height="5" rx="1" fill="#2E5E2E"></rect>
+                <rect x="23" y="14" width="2" height="4" fill="#1B1C19"></rect>
+                <rect x="27" y="14" width="4" height="2" fill="#1B1C19"></rect>
+                <rect x="33" y="16" width="2" height="4" fill="#1B1C19"></rect>
+                <rect x="26" y="18" width="4" height="2" fill="#1B1C19"></rect>
+                <rect x="14" y="23" width="2" height="4" fill="#1B1C19"></rect>
+                <rect x="18" y="24" width="4" height="2" fill="#1B1C19"></rect>
+                <rect x="24" y="23" width="3" height="3" fill="#1B1C19"></rect>
+                <rect x="29" y="23" width="2" height="4" fill="#1B1C19"></rect>
+                <rect x="33" y="24" width="2" height="2" fill="#1B1C19"></rect>
+                <rect x="14" y="29" width="4" height="2" fill="#1B1C19"></rect>
+                <rect x="20" y="28" width="2" height="5" fill="#1B1C19"></rect>
+                <rect x="24" y="29" width="4" height="2" fill="#1B1C19"></rect>
+                <rect x="30" y="29" width="5" height="4" fill="#1B1C19"></rect>
+                <rect x="16" y="33" width="2" height="2" fill="#1B1C19"></rect>
+                <rect x="24" y="33" width="4" height="2" fill="#1B1C19"></rect>
+              </svg>
+            </div>
+            <p class="font-body text-body-sm text-on-surface-variant text-center" data-design-text-token="body-sm">
+              GPay • PhonePe • Paytm • BHIM
+            </p>
+          </div>
+
+          <!-- UPI ID & Number -->
+          <div class="flex flex-col gap-gutter-sm bg-surface-container-low rounded-md p-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col">
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">UPI ID</span>
+                <span id="upi-id-value" class="font-mono text-mono-md text-on-surface" data-design-text-token="mono-md">flourishfoods@kotak</span>
+              </div>
+              <button id="copy-upi-btn" type="button" onclick="copyUpiId()" data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" class="inline-flex items-center gap-gutter-xs bg-secondary text-on-secondary px-gutter-md py-gutter-xs rounded-full font-label text-label-sm transition-colors duration-state-change hover:opacity-90">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">content_copy</span>
+                <span id="copy-upi-label" data-design-text-token="label-sm">Copy UPI ID</span>
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between gap-gutter-sm border-t border-outline-variant pt-gutter-sm">
+              <div class="flex flex-col">
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">UPI Number</span>
+                <span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">9220710996</span>
+              </div>
+              <button id="copy-num-btn" type="button" onclick="copyUpiNumber()" data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" class="inline-flex items-center gap-gutter-xs bg-secondary text-on-secondary px-gutter-md py-gutter-xs rounded-full font-label text-label-sm transition-colors duration-state-change hover:opacity-90">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">content_copy</span>
+                <span id="copy-num-label" data-design-text-token="label-sm">Copy Number</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Transaction ID / UTR Input (Optional) -->
+          <label class="flex flex-col gap-gutter-xs w-full">
+            <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">UTR / Reference No. (Optional)</span>
+            <input id="utr-input" type="text" inputmode="numeric" placeholder="Enter 12-digit UTR if available" class="w-full rounded-md bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-mono text-mono-md text-on-surface placeholder:font-body placeholder:text-body-md placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary">
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Helps Chef Sonam verify your payment faster.</span>
+          </label>
+        </article>
+      </section>
+
+      <!-- Place Order & WhatsApp Confirmation -->
+      <section aria-label="Confirm Order" class="flex flex-col gap-gutter-sm">
+        <a href="../order-status/OrderStatus.html" onclick="saveOrderForStatus()" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary px-gutter-xl py-gutter-md rounded-full font-label text-label-lg transition-colors duration-state-change hover:bg-success active:scale-95">
+          <span data-design-text-token="label-lg">Place Order &amp; Track Status</span>
+        </a>
+
+        <button type="button" onclick="sendWhatsApp()" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center gap-gutter-sm bg-surface-container-lowest text-primary border border-primary px-gutter-xl py-gutter-sm rounded-md font-label text-label-lg transition-colors duration-state-change hover:bg-primary-container">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+          <span id="wa-label" data-design-text-token="label-lg">Send Confirmation to WhatsApp</span>
+        </button>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    function copyUpiId() {
+      const upi = 'flourishfoods@kotak';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(upi).catch(() => {});
+      }
+      const label = document.getElementById('copy-upi-label');
+      label.textContent = 'Copied!';
+      setTimeout(() => { label.textContent = 'Copy UPI ID'; }, 1800);
+    }
+
+    function copyUpiNumber() {
+      const num = '9220710996';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(num).catch(() => {});
+      }
+      const label = document.getElementById('copy-num-label');
+      label.textContent = 'Copied!';
+      setTimeout(() => { label.textContent = 'Copy Number'; }, 1800);
+    }
+
+    function saveOrderForStatus() {
+      try {
+        localStorage.setItem('flourish_order_ready', 'false');
+      } catch (e) {}
+    }
+
+    function sendWhatsApp() {
+      const label = document.getElementById('wa-label');
+      label.textContent = 'WhatsApp Summary Ready';
+      setTimeout(() => { label.textContent = 'Send Confirmation to WhatsApp'; }, 2000);
+    }
+
+    try {
+      const saved = localStorage.getItem('flourish_cart');
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed.selectedFlour) {
+          document.getElementById('order-flour-pill').textContent = parsed.selectedFlour + ' Atta';
+        }
+      }
+    } catch (e) {}
+  </script>
+
+
+</body></html>

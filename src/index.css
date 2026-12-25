@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+@theme {
+  --color-forest-green: #2E5E2E;
+  --color-warm-gold: #C49A45;
+  --color-soft-cream: #FAF8F2;
+  --color-primary: #2E5E2E;
+  --color-on-primary: #FFFFFF;
+  --color-primary-container: #ECF3E6;
+  --color-on-primary-container: #05390D;
+  --color-secondary: #C49A45;
+  --color-on-secondary: #261900;
+  --color-secondary-container: #FFEFD6;
+  --color-on-secondary-container: #412D00;
+  --color-surface: #FAF8F2;
+  --color-on-surface: #1B1C19;
+  --color-on-surface-variant: #474743;
+  --color-surface-container-lowest: #FFFFFF;
+  --color-surface-container-low: #F2F1EB;
+  --color-surface-container: #E4E2DD;
+  --color-outline: #777772;
+  --color-outline-variant: #C8C6C1;
+  --color-success: #215022;
+  --color-on-success: #FFFFFF;
+  --color-error: #BA1A1A;
+  --color-on-error: #FFFFFF;
+  --color-error-container: #FFDAD6;
+  --color-on-error-container: #410002;
+
+  --font-display: "Playfair", Georgia, serif;
+  --font-headline: "Instrument Sans", system-ui, sans-serif;
+  --font-title: "Instrument Sans", system-ui, sans-serif;
+  --font-body: "Instrument Sans", system-ui, sans-serif;
+  --font-label: "Instrument Sans", system-ui, sans-serif;
+  --font-mono: "Red Hat Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-surface);
+    color: var(--color-on-surface);
+    font-family: var(--font-body);
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media print {
+  @page {
+    size: 80mm auto;
+    margin: 2mm;
+  }
+  body * {
+    visibility: hidden;
+  }
+  #kot-printable-section,
+  #kot-printable-section *,
+  #kot-printable-receipt,
+  #kot-printable-receipt * {
+    visibility: visible;
+  }
+  #kot-printable-section {
+    display: flex !important;
+    border: none !important;
+    background: transparent !important;
+    padding: 0 !important;
+  }
+  #kot-printable-receipt {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 76mm;
+    padding: 4mm;
+    background: #ffffff;
+    color: #000000;
+    border: none;
+  }
+}
